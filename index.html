@@ -1,0 +1,1762 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人体消化系统 - 120分钟交互式医学课件</title>
+  <style>
+    :root {
+      --bg: #f5f8fb;
+      --paper: #ffffff;
+      --ink: #101928;
+      --muted: #536579;
+      --line: #d4e0ea;
+      --teal: #078f8a;
+      --blue: #176fce;
+      --coral: #ef4e42;
+      --amber: #f59e0b;
+      --violet: #7c3aed;
+      --green: #16a34a;
+      --soft: #e7f6f5;
+      --active: #078f8a;
+      --shadow: 0 18px 42px rgba(16, 24, 40, 0.11);
+      --radius: 8px;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      overflow: hidden;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      padding: 12px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .topbar,
+    .rail,
+    .visual,
+    .panel,
+    .footer {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      min-height: 88px;
+      padding: 9px 14px;
+      display: grid;
+      grid-template-columns: minmax(420px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      font-size: 22px;
+      background: conic-gradient(from 180deg, var(--teal), var(--blue), var(--coral), var(--amber), var(--teal));
+      box-shadow: inset 0 0 0 5px #fff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 3.2vw, 48px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .chrome-button,
+    .main-button,
+    .small-button,
+    .choice-button,
+    .tab-button {
+      border-radius: var(--radius);
+      border: 1px solid #cbd8e3;
+      background: #eef4f8;
+      color: #152235;
+      font-weight: 900;
+      min-height: 42px;
+    }
+
+    .chrome-button {
+      padding: 0 15px;
+      font-size: 17px;
+    }
+
+    .chrome-button:hover,
+    .chrome-button:focus-visible,
+    .main-button:hover,
+    .main-button:focus-visible,
+    .small-button:hover,
+    .small-button:focus-visible,
+    .tab-button:hover,
+    .tab-button:focus-visible,
+    .choice-button:hover,
+    .choice-button:focus-visible {
+      outline: 3px solid rgba(23, 111, 206, 0.22);
+    }
+
+    .main {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr) 390px;
+      gap: 10px;
+    }
+
+    .rail {
+      min-height: 0;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .rail-title {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 4px 5px;
+      color: #223247;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .page-tab {
+      width: 100%;
+      min-height: 37px;
+      padding: 4px 7px;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 8px;
+      align-items: center;
+      text-align: left;
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      background: #f8fbfd;
+      color: var(--ink);
+    }
+
+    .page-tab.is-active {
+      border-color: var(--active);
+      background: var(--soft);
+    }
+
+    .page-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 900;
+      background: var(--active);
+    }
+
+    .page-name {
+      display: block;
+      font-size: 16px;
+      line-height: 1.1;
+      font-weight: 900;
+      color: var(--active);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-desc {
+      display: block;
+      margin-top: 1px;
+      font-size: 12px;
+      line-height: 1.15;
+      color: #36495e;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .course-goal {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fbfdff;
+    }
+
+    .course-goal h2,
+    .panel h2,
+    .visual h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .course-goal p {
+      margin: 6px 0 0;
+      color: #2a3c50;
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .visual {
+      min-height: 0;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .visual-head {
+      padding: 10px 12px 8px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: start;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .visual h2 {
+      font-size: clamp(24px, 2vw, 31px);
+    }
+
+    .visual-lead {
+      margin: 5px 0 0;
+      color: #3d4e62;
+      font-size: 16px;
+      line-height: 1.28;
+      font-weight: 800;
+    }
+
+    .control-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .tab-button {
+      padding: 0 12px;
+      min-height: 39px;
+      font-size: 15px;
+    }
+
+    .tab-button.is-active {
+      background: var(--active);
+      border-color: var(--active);
+      color: white;
+    }
+
+    .stage {
+      min-height: 0;
+      position: relative;
+      padding: 8px 12px 6px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(90deg, rgba(7, 143, 138, 0.055), transparent 18%, transparent 82%, rgba(239, 78, 66, 0.045)),
+        #fff;
+      overflow: hidden;
+    }
+
+    .image-frame {
+      width: min(100%, 760px);
+      height: 100%;
+      min-height: 0;
+      max-height: 415px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .image-frame.wide {
+      width: min(100%, 900px);
+    }
+
+    .image-frame.tall {
+      width: min(100%, 610px);
+    }
+
+    .image-frame.clinical {
+      width: 100%;
+    }
+
+    .stage-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 16px 20px rgba(16, 24, 40, 0.13));
+    }
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hotspot {
+      position: absolute;
+      z-index: 4;
+      transform: translate(-50%, -50%);
+      min-width: 74px;
+      min-height: 34px;
+      padding: 6px 10px;
+      border-radius: var(--radius);
+      border: 2px solid var(--active);
+      background: rgba(255, 255, 255, 0.95);
+      color: #152235;
+      font-size: 15px;
+      line-height: 1.1;
+      font-weight: 900;
+      box-shadow: 0 9px 20px rgba(16, 24, 40, 0.14);
+    }
+
+    .hotspot::before {
+      content: "";
+      position: absolute;
+      left: -9px;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: var(--active);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.88);
+    }
+
+    .hotspot.is-selected {
+      border-color: var(--amber);
+      color: #8a4c00;
+      outline: 4px solid rgba(245, 158, 11, 0.28);
+    }
+
+    .step-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .step-marker {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--active);
+      color: white;
+      font-size: 17px;
+      font-weight: 900;
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.9), 0 12px 22px rgba(16, 24, 40, 0.18);
+      transform: translate(-50%, -50%);
+    }
+
+    .step-marker.is-active {
+      background: var(--coral);
+      transform: translate(-50%, -50%) scale(1.14);
+    }
+
+    .fact-strip {
+      padding: 7px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border-top: 1px solid var(--line);
+      background: #fbfdff;
+    }
+
+    .fact {
+      min-height: 56px;
+      padding: 8px 9px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .fact strong {
+      display: block;
+      color: var(--active);
+      font-size: 16px;
+      line-height: 1.1;
+    }
+
+    .fact span {
+      display: block;
+      margin-top: 4px;
+      color: #2e4054;
+      font-size: 14px;
+      line-height: 1.22;
+      font-weight: 800;
+    }
+
+    .panel {
+      min-height: 0;
+      overflow: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .panel h2 {
+      color: var(--active);
+      font-size: 24px;
+    }
+
+    .teacher,
+    .notes,
+    .activity,
+    .quiz,
+    .source-card {
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 12px;
+    }
+
+    .teacher {
+      border: 2px solid var(--active);
+      background: var(--soft);
+    }
+
+    .teacher h3,
+    .notes h3,
+    .activity h3,
+    .quiz h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .teacher p,
+    .activity p,
+    .quiz p,
+    .source-card p {
+      margin: 7px 0 0;
+      color: #27384c;
+      font-size: 16px;
+      line-height: 1.38;
+      font-weight: 800;
+    }
+
+    .key-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: grid;
+      gap: 7px;
+    }
+
+    .key-list li {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 9px 10px;
+      background: #fbfdff;
+      color: #1c2c40;
+      font-size: 15px;
+      line-height: 1.3;
+      font-weight: 850;
+    }
+
+    .focus-box {
+      display: grid;
+      gap: 7px;
+      margin-top: 9px;
+      padding: 10px;
+      border-radius: var(--radius);
+      background: #fbfdff;
+      border: 1px solid var(--line);
+    }
+
+    .focus-title {
+      color: var(--active);
+      font-size: 22px;
+      line-height: 1.15;
+      font-weight: 900;
+    }
+
+    .focus-body {
+      color: #26374a;
+      font-size: 16px;
+      line-height: 1.38;
+      font-weight: 800;
+    }
+
+    .activity-grid {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .small-button,
+    .choice-button {
+      min-height: 42px;
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.22;
+      background: #f8fbfd;
+    }
+
+    .small-button.is-active,
+    .choice-button.is-active,
+    .choice-button.is-correct {
+      border-color: var(--green);
+      background: #ecfdf3;
+      color: #126b33;
+    }
+
+    .choice-button.is-wrong {
+      border-color: var(--coral);
+      background: #fff0ee;
+      color: #9b2119;
+    }
+
+    .split-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .metric-row {
+      display: grid;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .metric {
+      display: grid;
+      grid-template-columns: 86px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #26374a;
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e6edf4;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: var(--value);
+      background: linear-gradient(90deg, var(--active), var(--blue));
+    }
+
+    .case-table {
+      display: grid;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .case-row {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 8px;
+      padding: 8px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fbfdff;
+      color: #25364a;
+      font-size: 15px;
+      line-height: 1.28;
+      font-weight: 800;
+    }
+
+    .case-row strong {
+      color: var(--active);
+    }
+
+    .source-card {
+      color: #5a6b7d;
+      font-size: 13px;
+      line-height: 1.3;
+      font-weight: 750;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer {
+      min-height: 66px;
+      padding: 7px 12px;
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) 240px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .duration {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 900;
+      color: #1c2b3f;
+    }
+
+    .clock {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 4px solid #65768a;
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .clock::before,
+    .clock::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: bottom center;
+      width: 4px;
+      border-radius: 2px;
+      background: #65768a;
+    }
+
+    .clock::before {
+      height: 12px;
+      transform: translate(-50%, -100%);
+    }
+
+    .clock::after {
+      height: 10px;
+      transform: translate(-50%, -100%) rotate(90deg);
+    }
+
+    .timeline {
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .time-segment {
+      padding: 5px 6px;
+      min-width: 0;
+      text-align: left;
+      background: #f8fbfd;
+      border-right: 1px solid var(--line);
+    }
+
+    .time-segment:last-child {
+      border-right: 0;
+    }
+
+    .time-segment.is-active {
+      background: var(--soft);
+      box-shadow: inset 0 4px 0 var(--active);
+    }
+
+    .time-segment strong {
+      display: block;
+      color: var(--active);
+      font-size: 14px;
+      line-height: 1.05;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .time-segment span {
+      display: block;
+      margin-top: 3px;
+      color: #4b5d70;
+      font-size: 11px;
+      line-height: 1.1;
+      font-weight: 850;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .main-button {
+      min-height: 48px;
+      font-size: 17px;
+      background: var(--active);
+      border-color: var(--active);
+      color: white;
+    }
+
+    .clinical-board {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .clinical-card {
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 10px 25px rgba(16, 24, 40, 0.07);
+    }
+
+    .clinical-card h3 {
+      margin: 0;
+      color: var(--active);
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .clinical-card p {
+      margin: 0;
+      color: #2a3c50;
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .mini-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .mini-flow span {
+      min-height: 42px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #1f3044;
+      font-size: 14px;
+      line-height: 1.15;
+      font-weight: 900;
+      padding: 6px;
+    }
+
+    @media (max-width: 1100px) {
+      body {
+        overflow: auto;
+      }
+
+      .deck {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+
+      .main {
+        grid-template-columns: 230px minmax(0, 1fr);
+      }
+
+      .panel {
+        grid-column: 1 / -1;
+        max-height: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .panel h2 {
+        grid-column: 1 / -1;
+      }
+
+      .footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar,
+      .main,
+      .visual-head,
+      .fact-strip,
+      .panel,
+      .clinical-board {
+        grid-template-columns: 1fr;
+      }
+
+      .rail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .rail-title,
+      .course-goal {
+        grid-column: 1 / -1;
+      }
+
+      .top-actions,
+      .control-row {
+        justify-content: stretch;
+      }
+
+      .chrome-button,
+      .tab-button,
+      .main-button {
+        width: 100%;
+      }
+
+      .image-frame {
+        min-height: 420px;
+      }
+
+      .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">消</div>
+        <div>
+          <h1>人体消化系统</h1>
+          <p class="subtitle">120分钟医学课堂课件 - 解剖、组织学、生理调控与临床整合</p>
+        </div>
+      </div>
+      <div class="top-actions" aria-label="课件工具">
+        <button class="chrome-button" id="teacherToggle" type="button">隐藏教师提示</button>
+        <button class="chrome-button" id="resetDeck" type="button">重置互动</button>
+        <button class="chrome-button" id="fullscreen" type="button">全屏投影</button>
+      </div>
+    </header>
+
+    <section class="main" aria-label="课件主体">
+      <nav class="rail" id="rail" aria-label="课件页导航"></nav>
+
+      <section class="visual" aria-live="polite">
+        <div class="visual-head">
+          <div>
+            <h2 id="slideTitle"></h2>
+            <p class="visual-lead" id="slideLead"></p>
+          </div>
+          <div class="control-row" id="controlRow"></div>
+        </div>
+        <div class="stage">
+          <div class="image-frame" id="imageFrame">
+            <img class="stage-img" id="slideImage" alt="">
+            <div id="overlay"></div>
+          </div>
+        </div>
+        <div class="fact-strip" id="factStrip"></div>
+      </section>
+
+      <aside class="panel" id="sidePanel" aria-label="讲解提示和课堂互动">
+        <h2 id="panelTitle"></h2>
+        <section class="teacher" data-teacher>
+          <h3>教师讲解提示</h3>
+          <p id="teacherText"></p>
+        </section>
+        <section class="notes">
+          <h3>本页必须讲清</h3>
+          <ul class="key-list" id="keyList"></ul>
+        </section>
+        <section class="activity" id="activity"></section>
+        <section class="quiz" id="quiz"></section>
+        <section class="source-card" data-teacher>
+          <p>内容依据 OpenStax A&P 2e、NIDDK、NCBI Bookshelf/StatPearls 和 Merck Manual 等医学教学资料整理；课件为教学用途，不提供诊疗建议。</p>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="footer" aria-label="120分钟课程进度">
+      <div class="duration"><span class="clock" aria-hidden="true"></span><span>120 分钟</span></div>
+      <div class="timeline" id="timeline"></div>
+      <div class="nav-controls">
+        <button class="main-button" id="prevSlide" type="button">上一页</button>
+        <button class="main-button" id="nextSlide" type="button">下一页</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const assets = {
+      concept: "assets/concept-digestive-courseware.png",
+      overview: "assets/digestive-system-overview.png",
+      wall: "assets/gi-wall-layers.png",
+      motility: "assets/motility-patterns.png",
+      absorption: "assets/digestion-absorption.png",
+      hepatobiliary: "assets/hepatobiliary-pancreas.png",
+      colon: "assets/colon-microbiome.png"
+    };
+
+    const slides = [
+      {
+        id: "overview",
+        short: "总览",
+        title: "01 消化系统总览：一条管道，三类控制",
+        desc: "组成、路径与核心任务",
+        time: "0-10 分钟",
+        color: "#078f8a",
+        soft: "#e7f6f5",
+        image: assets.overview,
+        frame: "tall",
+        alt: "人体消化系统整体解剖图",
+        lead: "消化系统由消化管和附属腺体共同完成摄食、推进、机械/化学消化、吸收与排泄。",
+        teacher: "先建立全局地图：管腔从口到肛门单向连续，肝、胆囊、胰腺不是食物通道，却决定消化液输入。让学生用“管道、腺体、调控”三词复述系统。",
+        keys: [
+          "消化管是从口腔到肛门的连续管腔；食物在管腔内仍属于外界环境。",
+          "附属消化器官包括唾液腺、肝、胆囊和胰腺，主要通过分泌参与消化。",
+          "消化功能由神经、激素、局部机械/化学刺激和血流共同调控。"
+        ],
+        facts: [
+          ["主线", "摄食、推进、消化、吸收、排泄是贯穿全课的功能链。"],
+          ["小肠", "多数化学消化与营养吸收发生在小肠，尤其是十二指肠和空肠。"],
+          ["附属腺体", "肝胆胰把胆汁、碳酸氢盐和消化酶送入十二指肠。"]
+        ],
+        labels: [
+          ["口腔", 47, 12, "咀嚼、唾液淀粉酶和吞咽启动消化。"],
+          ["食管", 54, 25, "以蠕动把食团推进到胃；本身不负责主要消化吸收。"],
+          ["胃", 61, 43, "储存、混合、酸化食物，并启动蛋白质消化。"],
+          ["肝", 43, 43, "生成胆汁，参与营养代谢和解毒。"],
+          ["胆囊", 39, 52, "储存并浓缩胆汁，餐后排入十二指肠。"],
+          ["胰腺", 55, 52, "分泌消化酶和碳酸氢盐，保护小肠并消化三大营养物。"],
+          ["小肠", 52, 70, "主要吸收葡萄糖、氨基酸、脂类、维生素和矿物质。"],
+          ["结肠", 61, 73, "吸收水电解质，形成粪便，并与微生物群共生。"],
+          ["直肠", 52, 91, "储存粪便并参与排便反射。"]
+        ],
+        controls: [["map", "器官地图"], ["flow", "功能流程"], ["control", "调控框架"]],
+        activity: "label"
+      },
+      {
+        id: "wall",
+        short: "管壁",
+        title: "02 消化管壁：四层结构与两大神经丛",
+        desc: "黏膜到浆膜的组织学",
+        time: "10-22 分钟",
+        color: "#16a34a",
+        soft: "#ecfdf3",
+        image: assets.wall,
+        frame: "wide",
+        alt: "胃肠管壁四层结构医学插图",
+        lead: "消化管壁的通用构型是黏膜、黏膜下层、肌层、浆膜/外膜；不同部位在这个基本框架上特化。",
+        teacher: "强调“同一基本结构，不同功能特化”：食管抗摩擦，胃能分泌酸和强力搅拌，小肠放大吸收面积，结肠强化水电解质处理。",
+        keys: [
+          "黏膜包括上皮、固有层和黏膜肌层，是分泌、吸收和屏障的前线。",
+          "黏膜下层容纳血管、淋巴管和神经，Meissner丛主要参与分泌与局部血流调节。",
+          "肌层通常为内环外纵，Auerbach丛协调平滑肌运动。"
+        ],
+        facts: [
+          ["黏膜", "屏障、免疫、分泌和吸收都集中在最内层。"],
+          ["神经丛", "黏膜下丛调分泌，肌间丛调运动；二者构成肠神经系统。"],
+          ["肌层", "环形肌缩窄管腔，纵行肌缩短管段，协同产生推进和混合。"]
+        ],
+        labels: [
+          ["黏膜", 20, 25, "上皮直接面对管腔内容物，决定屏障和吸收能力。"],
+          ["绒毛/隐窝", 34, 18, "小肠绒毛扩大吸收面积，隐窝提供分泌和更新细胞。"],
+          ["黏膜下层", 48, 45, "结缔组织、血管、淋巴管和Meissner神经丛所在层。"],
+          ["环形肌", 42, 68, "收缩时管腔变窄，是蠕动和分节运动的核心执行层。"],
+          ["肌间神经丛", 61, 72, "Auerbach丛位于两层肌之间，协调平滑肌节律。"],
+          ["纵行肌", 74, 83, "收缩使肠管缩短，与环形肌共同塑造运动模式。"],
+          ["浆膜/外膜", 86, 93, "外层固定和保护消化管，腹腔内多为浆膜。"]
+        ],
+        controls: [["mucosa", "黏膜"], ["plexus", "神经丛"], ["muscle", "肌层"]],
+        activity: "label"
+      },
+      {
+        id: "motility",
+        short: "运动",
+        title: "03 消化管运动：蠕动、分节与反射调控",
+        desc: "推进与混合",
+        time: "22-35 分钟",
+        color: "#176fce",
+        soft: "#eaf3ff",
+        image: assets.motility,
+        frame: "wide",
+        alt: "蠕动和分节运动医学示意图",
+        lead: "消化管运动不是单纯“往下推”，而是在推进、混合、储存和括约肌控制之间精确切换。",
+        teacher: "先对比左侧蠕动与右侧分节：蠕动强调推进，分节强调混合和增加接触时间。再引入肠神经系统可独立产生局部反射，但受自主神经和激素调节。",
+        keys: [
+          "蠕动由局部扩张触发，口侧收缩、肛侧舒张，推动内容物前进。",
+          "分节运动多见于小肠，交替收缩使食糜来回混合，提高消化和吸收效率。",
+          "括约肌把通道分隔为功能单元，决定流量、反流防护和储存。"
+        ],
+        facts: [
+          ["推进", "食管蠕动、胃排空、小肠推进和结肠集团运动都是推进形式。"],
+          ["混合", "胃搅拌和小肠分节让食糜充分接触酶和黏膜。"],
+          ["调控", "ENS、自主神经、胃泌素、CCK、促胰液素等共同调节运动。"]
+        ],
+        labels: [
+          ["蠕动波", 28, 34, "环形肌在食团后方收缩、前方舒张，形成推进波。"],
+          ["食团", 18, 21, "局部扩张是启动蠕动反射的重要刺激。"],
+          ["分节收缩", 69, 36, "相邻肠段交替收缩，让食糜来回混合。"],
+          ["混合食糜", 80, 58, "分节运动增加食糜与刷状缘和消化酶接触。"]
+        ],
+        controls: [["peristalsis", "蠕动"], ["segmentation", "分节"], ["sphincter", "括约肌"]],
+        activity: "motility"
+      },
+      {
+        id: "mouth",
+        short: "口咽食管",
+        title: "04 口腔、咽与食管：从摄食到安全吞咽",
+        desc: "咀嚼、唾液与吞咽",
+        time: "35-48 分钟",
+        color: "#ef4e42",
+        soft: "#fff0ee",
+        image: assets.overview,
+        frame: "tall",
+        alt: "消化系统整体图中口咽食管区域",
+        lead: "消化从口腔的机械破碎和唾液润滑开始，吞咽需要消化道与呼吸道在毫秒级协调。",
+        teacher: "这一页最适合现场演示：让学生吞咽一次，提醒他们软腭、会厌、上食管括约肌和食管蠕动在同一动作中依次配合。",
+        keys: [
+          "咀嚼增加表面积，唾液润滑食团并开始淀粉和少量脂质消化。",
+          "吞咽分口腔期、咽期和食管期；咽期保护气道，是安全吞咽关键。",
+          "食管通过蠕动和上下括约肌把食团送入胃，防止空气吞入和反流。"
+        ],
+        facts: [
+          ["唾液", "水、黏液、碳酸氢盐、淀粉酶、脂肪酶和抗菌成分共同工作。"],
+          ["咽期", "软腭上抬封闭鼻咽，会厌和声门保护气道。"],
+          ["食管", "推进为主，化学消化很少；LES功能不足可导致反流倾向。"]
+        ],
+        labels: [
+          ["口腔", 47, 12, "咀嚼、味觉和唾液分泌共同形成可吞咽食团。"],
+          ["咽", 51, 17, "咽期吞咽需要快速关闭气道入口。"],
+          ["食管", 54, 28, "原发和继发蠕动清除食团及残留内容物。"],
+          ["胃入口", 59, 42, "下食管括约肌与膈脚协同限制胃内容物反流。"]
+        ],
+        controls: [["oral", "口腔期"], ["pharyngeal", "咽期"], ["esophageal", "食管期"]],
+        activity: "sequence"
+      },
+      {
+        id: "stomach",
+        short: "胃",
+        title: "05 胃：储存、搅拌、酸化与蛋白质消化",
+        desc: "腺体分泌和胃排空",
+        time: "48-60 分钟",
+        color: "#f59e0b",
+        soft: "#fff7df",
+        image: assets.overview,
+        frame: "tall",
+        alt: "消化系统整体图中胃和邻近器官",
+        lead: "胃把进食转化为可控排空的食糜，同时用酸和胃蛋白酶启动蛋白质消化。",
+        teacher: "从胃的“储存袋”和“反应器”双重角色讲起：近端胃容受性舒张，远端胃研磨；酸杀菌并激活胃蛋白酶，但必须被黏液-碳酸氢盐屏障限制。",
+        keys: [
+          "壁细胞分泌盐酸和内因子；主细胞分泌胃蛋白酶原；G细胞分泌胃泌素。",
+          "胃酸使蛋白质变性并激活胃蛋白酶，但黏液和碳酸氢盐保护上皮。",
+          "胃排空受食糜体积、渗透压、脂肪含量和十二指肠反馈调节。"
+        ],
+        facts: [
+          ["盐酸", "提供低pH环境，促进蛋白质变性和胃蛋白酶活化。"],
+          ["屏障", "黏液、碳酸氢盐、紧密连接和良好血流保护黏膜。"],
+          ["排空", "脂肪和酸性食糜进入十二指肠会减慢胃排空。"]
+        ],
+        labels: [
+          ["胃底/体", 61, 41, "主要承担储存和分泌；壁细胞、主细胞丰富。"],
+          ["胃窦", 60, 49, "研磨食糜，G细胞分泌胃泌素。"],
+          ["幽门", 58, 53, "控制食糜小量进入十二指肠。"],
+          ["十二指肠", 55, 56, "酸、脂肪和渗透压在这里反馈调节胃排空。"]
+        ],
+        controls: [["acid", "酸"], ["enzyme", "酶"], ["barrier", "黏膜屏障"]],
+        activity: "secretion"
+      },
+      {
+        id: "smallintestine",
+        short: "小肠",
+        title: "06 小肠消化：酶、胆汁与刷状缘的协作",
+        desc: "三大营养物化学消化",
+        time: "60-74 分钟",
+        color: "#7c3aed",
+        soft: "#f3edff",
+        image: assets.absorption,
+        frame: "wide",
+        alt: "小肠腔内消化和肠上皮吸收医学示意图",
+        lead: "小肠把胃排来的食糜转为可吸收分子：胰酶、胆汁、刷状缘酶和黏膜表面积共同决定效率。",
+        teacher: "用“先中和，再分解，再贴近刷状缘”组织讲解。强调胆汁不是酶，而是乳化脂肪、形成胶束，帮助脂质被送到刷状缘。",
+        keys: [
+          "促胰液素促进胰腺分泌碳酸氢盐，中和胃酸并保护十二指肠。",
+          "CCK促进胰酶分泌和胆囊收缩，对脂肪和蛋白质餐尤其重要。",
+          "刷状缘酶完成双糖和寡肽的最终分解，并紧邻转运体。"
+        ],
+        facts: [
+          ["糖类", "淀粉被淀粉酶分解，刷状缘酶生成单糖。"],
+          ["蛋白质", "胰蛋白酶等把多肽切成寡肽和氨基酸。"],
+          ["脂类", "胆盐乳化脂肪，胰脂肪酶生成脂肪酸和单酰甘油。"]
+        ],
+        labels: [
+          ["食糜", 18, 20, "胃排出的酸性食糜在十二指肠被中和。"],
+          ["刷状缘", 35, 43, "微绒毛放大面积，携带消化酶和转运蛋白。"],
+          ["单糖", 39, 35, "葡萄糖、半乳糖、果糖经不同转运机制吸收。"],
+          ["氨基酸/小肽", 58, 39, "氨基酸和二三肽经载体进入肠上皮。"],
+          ["胶束", 77, 31, "胆盐包裹脂溶性产物，把它们运到上皮表面。"]
+        ],
+        controls: [["carb", "糖类"], ["protein", "蛋白"], ["fat", "脂类"]],
+        activity: "digestion"
+      },
+      {
+        id: "absorption",
+        short: "吸收",
+        title: "07 吸收机制：从肠腔到门静脉或淋巴",
+        desc: "跨上皮转运和去向",
+        time: "74-88 分钟",
+        color: "#0f766e",
+        soft: "#e6fffb",
+        image: assets.absorption,
+        frame: "wide",
+        alt: "肠上皮吸收葡萄糖氨基酸脂质示意图",
+        lead: "吸收不是“直接渗进去”：不同营养物通过不同载体、能量依赖和血液/淋巴路径进入体内。",
+        teacher: "把吸收路径讲成三条高速路：单糖和氨基酸多进入门静脉；长链脂肪酸重组为甘油三酯，经乳糜微粒进入乳糜管；水随渗透梯度移动。",
+        keys: [
+          "葡萄糖和半乳糖常通过钠依赖性继发主动转运进入肠上皮。",
+          "氨基酸与小肽使用多类载体，二三肽进入细胞后多被进一步水解。",
+          "长链脂质在肠上皮内再酯化并装配为乳糜微粒，经淋巴进入循环。"
+        ],
+        facts: [
+          ["门静脉", "水溶性营养物通常先进入肝门静脉，抵达肝脏处理。"],
+          ["乳糜管", "乳糜微粒较大，先进入淋巴，再回流入血。"],
+          ["表面积", "皱襞、绒毛和微绒毛共同极大提高吸收面积。"]
+        ],
+        labels: [
+          ["SGLT样通路", 31, 55, "钠梯度驱动葡萄糖和半乳糖进入肠上皮。"],
+          ["肽转运", 54, 58, "H+相关转运可吸收二肽和三肽。"],
+          ["乳糜微粒", 74, 54, "脂质在细胞内重组并装配后进入乳糜管。"],
+          ["毛细血管", 26, 83, "单糖、氨基酸和水溶性维生素多进入血液。"],
+          ["乳糜管", 75, 84, "脂溶性产物经淋巴系统绕过肝门静脉首过。"]
+        ],
+        controls: [["glucose", "葡萄糖"], ["peptide", "小肽"], ["lipid", "脂质"]],
+        activity: "absorption"
+      },
+      {
+        id: "hpb",
+        short: "肝胆胰",
+        title: "08 肝胆胰：把消化液送到十二指肠",
+        desc: "胆汁、胰液和导管",
+        time: "88-103 分钟",
+        color: "#0ea5e9",
+        soft: "#eaf7ff",
+        image: assets.hepatobiliary,
+        frame: "wide",
+        alt: "肝胆胰十二指肠医学解剖图",
+        lead: "肝胆胰把消化从胃的酸性环境切换到小肠的中性酶环境，是脂肪消化和酸碱平衡的枢纽。",
+        teacher: "把导管当成交通图讲：肝生成胆汁，胆囊储存浓缩，餐后胆囊收缩；胰腺同时送出碳酸氢盐和消化酶，经十二指肠乳头进入肠腔。",
+        keys: [
+          "胆汁由肝细胞产生，胆盐乳化脂质并帮助形成胶束；胆汁本身不是消化酶。",
+          "胰腺外分泌提供淀粉酶、脂肪酶、蛋白酶原和碳酸氢盐。",
+          "CCK促进胆囊收缩和胰酶分泌；促胰液素促进碳酸氢盐分泌。"
+        ],
+        facts: [
+          ["胆汁", "乳化脂肪，促进脂质消化产物靠近刷状缘。"],
+          ["胰液", "碳酸氢盐中和酸，胰酶分解糖、蛋白和脂肪。"],
+          ["导管", "胆总管和胰管在壶腹区域把分泌物送入十二指肠。"]
+        ],
+        labels: [
+          ["肝", 33, 19, "生成胆汁，并处理门静脉带来的营养物。"],
+          ["胆囊", 27, 48, "储存和浓缩胆汁，餐后受CCK刺激收缩。"],
+          ["胆总管", 42, 51, "把胆汁输送到十二指肠乳头附近。"],
+          ["胰腺", 62, 57, "分泌胰酶和碳酸氢盐，是化学消化核心腺体。"],
+          ["十二指肠", 39, 68, "接收胃排空、胆汁和胰液。"]
+        ],
+        controls: [["bile", "胆汁路径"], ["pancreatic", "胰液路径"], ["hormone", "激素调控"]],
+        activity: "pathway"
+      },
+      {
+        id: "colon",
+        short: "结肠",
+        title: "09 结肠与微生态：水盐回收、发酵与粪便形成",
+        desc: "吸收、菌群和屏障",
+        time: "103-113 分钟",
+        color: "#0891b2",
+        soft: "#e6faff",
+        image: assets.colon,
+        frame: "wide",
+        alt: "结肠解剖和微生态医学示意图",
+        lead: "结肠不是“剩余物通道”：它回收水和电解质，容纳微生物发酵，并形成可排出的粪便。",
+        teacher: "用“回收站、发酵罐、免疫边界”三个比喻串起来。强调短链脂肪酸、黏液层、菌群多样性和上皮屏障都与临床症状相关。",
+        keys: [
+          "结肠通过吸收水和电解质把液态内容物变成半固体粪便。",
+          "肠道菌群发酵未吸收碳水化合物，产生短链脂肪酸等代谢物。",
+          "黏液层、上皮紧密连接和免疫细胞共同维持屏障，失衡可与炎症相关。"
+        ],
+        facts: [
+          ["水盐", "钠吸收和水随行吸收决定粪便含水量。"],
+          ["菌群", "发酵生成短链脂肪酸，为结肠上皮提供能量来源之一。"],
+          ["运动", "袋状收缩、集团运动和排便反射共同塑造排便节律。"]
+        ],
+        labels: [
+          ["盲肠/阑尾", 17, 74, "大肠起始区域，阑尾富含淋巴组织。"],
+          ["升结肠", 13, 45, "继续吸收水和电解质。"],
+          ["横结肠", 33, 22, "袋状结构帮助混合和暂存内容物。"],
+          ["乙状结肠", 35, 79, "粪便进入直肠前的储存和推进区域。"],
+          ["黏液层", 66, 42, "隔开细菌和上皮，是屏障的重要组成部分。"],
+          ["微生物群", 82, 28, "参与发酵、代谢和免疫调节。"]
+        ],
+        controls: [["water", "水盐吸收"], ["microbiome", "菌群发酵"], ["barrier", "屏障"]],
+        activity: "colon"
+      },
+      {
+        id: "clinical",
+        short: "临床整合",
+        title: "10 临床整合：从症状回推结构与功能",
+        desc: "病例推理",
+        time: "113-118 分钟",
+        color: "#ef4444",
+        soft: "#fff0ee",
+        image: "",
+        frame: "clinical",
+        alt: "",
+        lead: "临床思维不是背病名，而是把症状、部位、机制和实验室线索连回解剖生理。",
+        teacher: "这一页用于把前面知识压缩成病例推理。提醒学生：课件只训练定位和机制，不替代完整诊断流程，更不展开治疗方案。",
+        keys: [
+          "上腹痛、反酸、吞咽困难等症状常先定位到上消化道和括约肌/运动/酸相关机制。",
+          "脂肪泻、体重下降、贫血或低白蛋白可提示小肠吸收、胰酶、胆汁或黏膜问题。",
+          "黄疸、陶土色便、尿色深等线索需联想到胆红素代谢和胆道通畅性。"
+        ],
+        facts: [
+          ["定位", "先判断口咽、食管、胃、小肠、肝胆胰或结肠。"],
+          ["机制", "再归因到运动、分泌、消化、吸收、屏障或血流。"],
+          ["证据", "最后用症状组合、体征和基础实验室线索验证。"]
+        ],
+        controls: [["gerd", "反流"], ["pancreas", "胰腺"], ["jaundice", "黄疸"]],
+        activity: "case"
+      },
+      {
+        id: "quiz",
+        short: "测验",
+        title: "11 终末测验：把全系统连成一张图",
+        desc: "综合复盘",
+        time: "118-120 分钟",
+        color: "#2563eb",
+        soft: "#eaf3ff",
+        image: assets.overview,
+        frame: "tall",
+        alt: "人体消化系统整体解剖图",
+        lead: "最后两分钟快速测验；课后可继续用本页复盘完整路径。",
+        teacher: "如果现场时间不够，只做第1、2、6题；其余作为课后自测。收束时让学生用一句话回答：消化系统如何把一餐饭变成可被身体利用的物质？",
+        keys: [
+          "先画路径：口腔、咽、食管、胃、小肠、大肠、直肠、肛门。",
+          "再填机制：推进、混合、分泌、消化、吸收、屏障和排泄。",
+          "最后加入临床：任何症状都要问“哪一段、哪一种功能失调”。"
+        ],
+        facts: [
+          ["解剖", "连续管腔加附属腺体，构成结构基础。"],
+          ["生理", "神经、激素和局部刺激调节运动与分泌。"],
+          ["临床", "症状定位和机制推断来自扎实的结构功能图谱。"]
+        ],
+        labels: [],
+        controls: [["quiz", "开始测验"], ["summary", "总结构图"]],
+        activity: "quiz"
+      }
+    ];
+
+    const quizItems = [
+      { q: "消化管壁从内向外的基本层次是：", a: ["黏膜、黏膜下层、肌层、浆膜/外膜", "浆膜、肌层、黏膜下层、黏膜", "上皮、骨骼肌、软骨、浆膜"], correct: 0 },
+      { q: "小肠分节运动的核心意义是：", a: ["促进混合并增加吸收接触时间", "快速把内容物全部排出", "关闭下食管括约肌"], correct: 0 },
+      { q: "胆汁在脂肪消化中的主要作用是：", a: ["乳化脂肪并帮助形成胶束", "作为蛋白水解酶", "直接把淀粉变成葡萄糖"], correct: 0 },
+      { q: "长链脂质吸收后常先进入：", a: ["乳糜管和淋巴", "肝门静脉", "胆总管"], correct: 0 },
+      { q: "促胰液素最典型的作用是促进：", a: ["胰腺碳酸氢盐分泌", "胆囊强烈收缩", "胃酸无限增加"], correct: 0 },
+      { q: "结肠的主要功能不包括：", a: ["大规模吸收氨基酸作为主要营养来源", "吸收水和电解质", "形成粪便"], correct: 0 }
+    ];
+
+    const state = {
+      slide: 0,
+      mode: "map",
+      selected: 0,
+      teacher: true,
+      sequence: [],
+      answers: {},
+      caseMode: "gerd"
+    };
+
+    const el = {
+      rail: document.getElementById("rail"),
+      timeline: document.getElementById("timeline"),
+      title: document.getElementById("slideTitle"),
+      lead: document.getElementById("slideLead"),
+      controls: document.getElementById("controlRow"),
+      frame: document.getElementById("imageFrame"),
+      img: document.getElementById("slideImage"),
+      overlay: document.getElementById("overlay"),
+      facts: document.getElementById("factStrip"),
+      panelTitle: document.getElementById("panelTitle"),
+      teacherText: document.getElementById("teacherText"),
+      keyList: document.getElementById("keyList"),
+      activity: document.getElementById("activity"),
+      quiz: document.getElementById("quiz"),
+      prev: document.getElementById("prevSlide"),
+      next: document.getElementById("nextSlide"),
+      reset: document.getElementById("resetDeck"),
+      teacherToggle: document.getElementById("teacherToggle"),
+      fullscreen: document.getElementById("fullscreen")
+    };
+
+    function currentSlide() {
+      return slides[state.slide];
+    }
+
+    function setTheme(slide) {
+      document.documentElement.style.setProperty("--active", slide.color);
+      document.documentElement.style.setProperty("--soft", slide.soft);
+    }
+
+    function renderRail() {
+      el.rail.innerHTML = `<div class="rail-title"><span>课程章节</span><span>${String(state.slide + 1).padStart(2, "0")} / ${slides.length}</span></div>` +
+        slides.map((slide, index) => `
+          <button class="page-tab ${index === state.slide ? "is-active" : ""}" type="button" data-slide="${index}" style="--active:${slide.color};--soft:${slide.soft}">
+            <span class="page-num">${String(index + 1).padStart(2, "0")}</span>
+            <span>
+              <span class="page-name">${slide.short}</span>
+              <span class="page-desc">${slide.desc}</span>
+            </span>
+          </button>
+        `).join("");
+
+      el.rail.querySelectorAll("[data-slide]").forEach(button => {
+        button.addEventListener("click", () => goToSlide(Number(button.dataset.slide)));
+      });
+    }
+
+    function renderTimeline() {
+      el.timeline.innerHTML = slides.map((slide, index) => `
+        <button class="time-segment ${index === state.slide ? "is-active" : ""}" type="button" data-slide="${index}" style="--active:${slide.color};--soft:${slide.soft}">
+          <strong>${String(index + 1).padStart(2, "0")} ${slide.short}</strong>
+          <span>${slide.time}</span>
+        </button>
+      `).join("");
+      el.timeline.querySelectorAll("[data-slide]").forEach(button => {
+        button.addEventListener("click", () => goToSlide(Number(button.dataset.slide)));
+      });
+      el.prev.textContent = state.slide === 0 ? "到末页" : "上一页";
+      el.next.textContent = state.slide === slides.length - 1 ? "回首页" : "下一页";
+    }
+
+    function renderControls(slide) {
+      const active = state.mode || slide.controls[0][0];
+      el.controls.innerHTML = slide.controls.map(([id, label]) => `
+        <button class="tab-button ${id === active ? "is-active" : ""}" type="button" data-mode="${id}">${label}</button>
+      `).join("");
+      el.controls.querySelectorAll("[data-mode]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.mode = button.dataset.mode;
+          if (slide.id === "clinical") state.caseMode = state.mode;
+          render();
+        });
+      });
+    }
+
+    function renderVisual(slide) {
+      el.title.textContent = slide.title;
+      el.lead.textContent = slide.lead;
+      el.frame.className = `image-frame ${slide.frame || ""}`;
+      el.overlay.innerHTML = "";
+      if (slide.image) {
+        el.img.classList.remove("hidden");
+        el.img.src = slide.image;
+        el.img.alt = slide.alt;
+      } else {
+        el.img.classList.add("hidden");
+        el.img.removeAttribute("src");
+        el.img.alt = "";
+      }
+
+      if (slide.id === "clinical") {
+        renderClinicalBoard();
+      } else {
+        const labels = slide.labels || [];
+        el.overlay.innerHTML = labels.map((label, index) => `
+          <button class="hotspot ${index === state.selected ? "is-selected" : ""}" type="button" data-label="${index}" style="left:${label[1]}%;top:${label[2]}%">${label[0]}</button>
+        `).join("") + renderStepMarkers(slide);
+        el.overlay.querySelectorAll("[data-label]").forEach(button => {
+          button.addEventListener("click", () => {
+            state.selected = Number(button.dataset.label);
+            renderPanel(slide);
+            renderVisual(slide);
+          });
+        });
+      }
+
+      el.facts.innerHTML = slide.facts.map(([name, body]) => `
+        <article class="fact">
+          <strong>${name}</strong>
+          <span>${body}</span>
+        </article>
+      `).join("");
+    }
+
+    function renderStepMarkers(slide) {
+      if (!["motility", "mouth", "stomach", "smallintestine", "absorption", "hpb", "colon"].includes(slide.id)) return "";
+      const points = {
+        motility: [[1, 22, 34], [2, 42, 34], [3, 66, 42], [4, 82, 58]],
+        mouth: [[1, 47, 13], [2, 51, 18], [3, 54, 30], [4, 59, 43]],
+        stomach: [[1, 61, 41], [2, 60, 50], [3, 58, 54], [4, 55, 57]],
+        smallintestine: [[1, 17, 20], [2, 40, 37], [3, 58, 40], [4, 76, 45]],
+        absorption: [[1, 31, 55], [2, 55, 58], [3, 74, 56], [4, 75, 84]],
+        hpb: [[1, 33, 20], [2, 28, 49], [3, 42, 52], [4, 62, 57]],
+        colon: [[1, 15, 73], [2, 48, 32], [3, 67, 45], [4, 82, 31]]
+      }[slide.id];
+      const activeIndex = Math.max(0, slide.controls.findIndex(([id]) => id === state.mode));
+      return `<div class="step-overlay">${points.map(([n, left, top], index) => `
+        <span class="step-marker ${index === activeIndex ? "is-active" : ""}" style="left:${left}%;top:${top}%">${n}</span>
+      `).join("")}</div>`;
+    }
+
+    function renderClinicalBoard() {
+      const cases = {
+        gerd: {
+          title: "病例A：餐后反酸与胸骨后烧灼",
+          text: "定位优先考虑食管下端和胃食管连接处；机制常围绕LES压力、胃排空、腹压和酸暴露时间。",
+          flow: ["症状", "定位", "括约肌/酸", "验证"]
+        },
+        pancreas: {
+          title: "病例B：油腻便、体重下降",
+          text: "把问题回推到脂肪消化与吸收：胰脂肪酶不足、胆汁进入障碍或小肠黏膜吸收受损都可能造成脂肪泻。",
+          flow: ["脂肪餐", "胆汁/胰酶", "胶束", "吸收"]
+        },
+        jaundice: {
+          title: "病例C：黄疸、尿色深、粪色变浅",
+          text: "需要联想到胆红素代谢和胆道通畅性。结合肝细胞损伤、胆汁淤积和胆总管阻塞的线索进行定位。",
+          flow: ["胆红素", "肝细胞", "胆管", "粪尿颜色"]
+        }
+      };
+      const data = cases[state.caseMode] || cases.gerd;
+      el.overlay.innerHTML = `
+        <div class="clinical-board">
+          <article class="clinical-card">
+            <h3>${data.title}</h3>
+            <p>${data.text}</p>
+            <div class="mini-flow">${data.flow.map(item => `<span>${item}</span>`).join("")}</div>
+          </article>
+          <article class="clinical-card">
+            <h3>推理模板</h3>
+            <p>1. 先定位管段或附属器官。<br>2. 再判断运动、分泌、消化、吸收或屏障哪一类功能异常。<br>3. 最后用症状组合和基础检查线索验证。</p>
+            <div class="mini-flow"><span>部位</span><span>机制</span><span>证据</span><span>反思</span></div>
+          </article>
+        </div>
+      `;
+    }
+
+    function renderPanel(slide) {
+      el.panelTitle.textContent = `${slide.short} - 课堂任务`;
+      el.teacherText.textContent = slide.teacher;
+      el.keyList.innerHTML = slide.keys.map(item => `<li>${item}</li>`).join("");
+      renderActivity(slide);
+      renderQuiz(slide);
+      document.querySelectorAll("[data-teacher]").forEach(node => node.classList.toggle("hidden", !state.teacher));
+      el.teacherToggle.textContent = state.teacher ? "隐藏教师提示" : "显示教师提示";
+    }
+
+    function selectedLabel(slide) {
+      return (slide.labels && slide.labels[state.selected]) || (slide.labels && slide.labels[0]) || ["结构", 0, 0, "本页使用流程图和病例卡完成综合复盘。"];
+    }
+
+    function renderActivity(slide) {
+      const label = selectedLabel(slide);
+      if (slide.activity === "label") {
+        el.activity.innerHTML = `
+          <h3>互动：点亮结构</h3>
+          <p>点击中央图上的结构标签，把“位置、组织层次、功能”三者连起来。</p>
+          <div class="focus-box"><div class="focus-title">${label[0]}</div><div class="focus-body">${label[3]}</div></div>
+        `;
+        return;
+      }
+
+      if (slide.activity === "motility") {
+        const map = {
+          peristalsis: ["蠕动", "口侧收缩、肛侧舒张，推进食团或食糜。", [["推进强度", 82], ["混合效率", 36], ["接触时间", 45]]],
+          segmentation: ["分节", "局部环形肌交替收缩，让食糜反复混合。", [["推进强度", 35], ["混合效率", 88], ["接触时间", 80]]],
+          sphincter: ["括约肌", "控制腔内容物流量，形成单向通过和储存边界。", [["流量控制", 86], ["反流防护", 78], ["混合效率", 42]]]
+        }[state.mode] || {};
+        el.activity.innerHTML = `
+          <h3>模式比较：${map[0]}</h3>
+          <p>${map[1]}</p>
+          <div class="metric-row">${map[2].map(([name, value]) => `
+            <div class="metric"><span>${name}</span><div class="bar"><span style="--value:${value}%"></span></div><span>${value}%</span></div>
+          `).join("")}</div>
+        `;
+        return;
+      }
+
+      if (slide.activity === "sequence") {
+        const steps = ["咀嚼成食团", "舌推向咽部", "软腭与会厌保护气道", "食管蠕动推进"];
+        el.activity.innerHTML = `
+          <h3>步骤同步：吞咽四步</h3>
+          <p>按顺序点击步骤。完成后让学生解释哪一步最容易发生误吸风险。</p>
+          <div class="activity-grid">${steps.map((step, index) => `
+            <button class="small-button ${state.sequence.includes(index) ? "is-active" : ""}" type="button" data-seq="${index}">${index + 1}. ${step}</button>
+          `).join("")}</div>
+          <p><strong>已完成 ${state.sequence.length} / ${steps.length}</strong></p>
+        `;
+        el.activity.querySelectorAll("[data-seq]").forEach(button => {
+          button.addEventListener("click", () => {
+            const index = Number(button.dataset.seq);
+            if (!state.sequence.includes(index)) state.sequence.push(index);
+            renderActivity(slide);
+          });
+        });
+        return;
+      }
+
+      if (slide.activity === "secretion") {
+        const data = {
+          acid: ["盐酸", "壁细胞分泌HCl；低pH使蛋白质变性，并把胃蛋白酶原转化为胃蛋白酶。"],
+          enzyme: ["胃蛋白酶", "主细胞分泌胃蛋白酶原；被酸激活后开始切割蛋白质。"],
+          barrier: ["黏膜屏障", "黏液、碳酸氢盐、紧密连接和黏膜血流共同限制酸损伤。"]
+        }[state.mode];
+        el.activity.innerHTML = `
+          <h3>分泌模块：${data[0]}</h3>
+          <p>${data[1]}</p>
+          <div class="case-table">
+            <div class="case-row"><strong>调节</strong><span>迷走神经、胃泌素、组胺可促进胃酸分泌；十二指肠反馈可抑制胃排空。</span></div>
+            <div class="case-row"><strong>临床联系</strong><span>反酸、溃疡风险和黏膜防御失衡都可从这里建立机制图。</span></div>
+          </div>
+        `;
+        return;
+      }
+
+      if (slide.activity === "digestion" || slide.activity === "absorption") {
+        const data = {
+          carb: ["糖类消化", "唾液和胰淀粉酶把淀粉切成寡糖，刷状缘酶生成可吸收单糖。"],
+          protein: ["蛋白质消化", "胃蛋白酶启动；胰蛋白酶、糜蛋白酶等继续切割；刷状缘和胞内肽酶完成终末处理。"],
+          fat: ["脂类消化", "胆盐乳化，胰脂肪酶生成脂肪酸和单酰甘油，形成胶束靠近刷状缘。"],
+          glucose: ["葡萄糖路径", "SGLT样继发主动转运进入肠上皮，基底侧转运后进入毛细血管和门静脉。"],
+          peptide: ["小肽路径", "二肽和三肽可经H+相关转运进入细胞，再被胞内肽酶水解。"],
+          lipid: ["脂质路径", "长链脂肪酸在细胞内再酯化，形成乳糜微粒后进入乳糜管。"]
+        }[state.mode] || ["营养物", "选择上方按钮查看不同营养物的消化和吸收路径。"];
+        el.activity.innerHTML = `
+          <h3>路径聚焦：${data[0]}</h3>
+          <p>${data[1]}</p>
+          <div class="split-two">
+            <button class="small-button is-active" type="button">腔内消化</button>
+            <button class="small-button is-active" type="button">跨上皮吸收</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (slide.activity === "pathway") {
+        const data = {
+          bile: ["胆汁路径", "肝细胞生成胆汁，经肝管、胆囊和胆总管进入十二指肠；胆盐帮助脂质乳化和胶束形成。"],
+          pancreatic: ["胰液路径", "胰腺腺泡细胞分泌酶原和酶，导管细胞分泌碳酸氢盐，共同进入十二指肠。"],
+          hormone: ["激素调控", "酸刺激S细胞释放促胰液素；脂肪和氨基酸刺激I细胞释放CCK。"]
+        }[state.mode];
+        el.activity.innerHTML = `
+          <h3>${data[0]}</h3>
+          <p>${data[1]}</p>
+          <div class="case-table">
+            <div class="case-row"><strong>CCK</strong><span>促胆囊收缩、促胰酶分泌、减慢胃排空。</span></div>
+            <div class="case-row"><strong>促胰液素</strong><span>促胰腺碳酸氢盐分泌，中和进入十二指肠的酸。</span></div>
+          </div>
+        `;
+        return;
+      }
+
+      if (slide.activity === "colon") {
+        const data = {
+          water: ["水盐吸收", "结肠吸收钠和水；转运能力、运动速度和炎症状态共同决定粪便含水量。"],
+          microbiome: ["菌群发酵", "微生物发酵未吸收碳水，产生短链脂肪酸、气体和多种代谢信号。"],
+          barrier: ["屏障", "黏液层、紧密连接、抗菌肽和免疫细胞共同限制细菌跨越上皮。"]
+        }[state.mode];
+        el.activity.innerHTML = `
+          <h3>${data[0]}</h3>
+          <p>${data[1]}</p>
+          <div class="metric-row">
+            <div class="metric"><span>水回收</span><div class="bar"><span style="--value:82%"></span></div><span>高</span></div>
+            <div class="metric"><span>菌群作用</span><div class="bar"><span style="--value:74%"></span></div><span>显著</span></div>
+          </div>
+        `;
+        return;
+      }
+
+      if (slide.activity === "case") {
+        const data = {
+          gerd: ["反流推理", "餐后反酸、卧位加重：先问LES和胃排空，再问酸暴露和黏膜防御。"],
+          pancreas: ["胰腺推理", "油腻便和体重下降：优先考虑脂肪消化吸收链条是否断裂。"],
+          jaundice: ["黄疸推理", "尿色深、便色浅提示结合胆红素排泄路径受阻的可能性。"]
+        }[state.caseMode];
+        el.activity.innerHTML = `
+          <h3>${data[0]}</h3>
+          <p>${data[1]}</p>
+          <div class="case-table">
+            <div class="case-row"><strong>定位</strong><span>哪一段结构最能解释症状？</span></div>
+            <div class="case-row"><strong>机制</strong><span>运动、分泌、消化、吸收、屏障哪一项异常？</span></div>
+            <div class="case-row"><strong>证据</strong><span>还需要哪些体征或基础检查线索支持？</span></div>
+          </div>
+        `;
+        return;
+      }
+
+      el.activity.innerHTML = `
+        <h3>综合复盘</h3>
+        <p>完成右侧测验后，用一句话解释“消化系统如何把一餐饭变成可利用物质”。</p>
+      `;
+    }
+
+    function renderQuiz(slide) {
+      if (slide.activity !== "quiz") {
+        const prompts = {
+          overview: "为什么说消化管腔内的食物在解剖学上仍可视为外界？",
+          wall: "如果肌间神经丛受损，最先影响哪类功能？",
+          motility: "蠕动和分节运动分别解决什么问题？",
+          mouth: "吞咽中哪一步最直接保护气道？",
+          stomach: "胃为什么既能分泌强酸又不应消化自己？",
+          smallintestine: "为什么脂肪餐会明显影响胆囊、胰腺和胃排空？",
+          absorption: "为什么长链脂质不直接先走门静脉？",
+          hpb: "胆汁和胰液在十二指肠各自解决什么问题？",
+          colon: "腹泻和便秘如何从水盐吸收与运动速度解释？",
+          clinical: "遇到消化系统症状，为什么要先定位再谈机制？"
+        };
+        el.quiz.innerHTML = `<h3>随堂追问</h3><p>${prompts[slide.id]}</p>`;
+        return;
+      }
+
+      const score = quizItems.reduce((sum, item, index) => sum + (state.answers[index] === item.correct ? 1 : 0), 0);
+      el.quiz.innerHTML = `
+        <h3>终末测验</h3>
+        <p>当前得分：<strong>${score} / ${quizItems.length}</strong></p>
+        <div class="activity-grid">
+          ${quizItems.map((item, index) => `
+            <div class="focus-box">
+              <div class="focus-title">${index + 1}. ${item.q}</div>
+              ${item.a.map((answer, answerIndex) => {
+                const chosen = state.answers[index] === answerIndex;
+                const cls = chosen ? (answerIndex === item.correct ? "is-correct" : "is-wrong") : "";
+                return `<button class="choice-button ${cls}" type="button" data-q="${index}" data-a="${answerIndex}">${answer}</button>`;
+              }).join("")}
+            </div>
+          `).join("")}
+        </div>
+      `;
+      el.quiz.querySelectorAll("[data-q]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.answers[button.dataset.q] = Number(button.dataset.a);
+          renderQuiz(slide);
+        });
+      });
+    }
+
+    function goToSlide(index) {
+      state.slide = (index + slides.length) % slides.length;
+      const slide = currentSlide();
+      state.mode = slide.controls[0][0];
+      state.selected = 0;
+      state.sequence = slide.activity === "sequence" ? [] : state.sequence;
+      if (slide.id === "clinical") state.caseMode = state.mode;
+      render();
+    }
+
+    function render() {
+      const slide = currentSlide();
+      setTheme(slide);
+      renderRail();
+      renderTimeline();
+      renderControls(slide);
+      renderVisual(slide);
+      renderPanel(slide);
+    }
+
+    el.prev.addEventListener("click", () => goToSlide(state.slide - 1));
+    el.next.addEventListener("click", () => goToSlide(state.slide + 1));
+    el.reset.addEventListener("click", () => {
+      state.slide = 0;
+      state.mode = slides[0].controls[0][0];
+      state.selected = 0;
+      state.sequence = [];
+      state.answers = {};
+      state.caseMode = "gerd";
+      render();
+    });
+    el.teacherToggle.addEventListener("click", () => {
+      state.teacher = !state.teacher;
+      renderPanel(currentSlide());
+      renderRail();
+    });
+    el.fullscreen.addEventListener("click", async () => {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    });
+    window.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight" || event.key === "PageDown") goToSlide(state.slide + 1);
+      if (event.key === "ArrowLeft" || event.key === "PageUp") goToSlide(state.slide - 1);
+    });
+
+    state.mode = slides[0].controls[0][0];
+    render();
+  </script>
+</body>
+</html>
